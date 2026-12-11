@@ -1,10 +1,12 @@
 require('dotenv').config();
 const express = require('express');
+const cors = require('cors');
 const path = require('path');
 const { sequelize } = require('./models');
 const app = express();
 
 app.use(express.json());
+app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
